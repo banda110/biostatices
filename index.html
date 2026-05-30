@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RDX-0 Intelligence System</title>
+    <!-- SEO Meta Tags -->
+    <meta name="description"
+        content="Advanced Biostatistics Computation Engine & sovereign administrative console for RDX-0 platform. Featuring robust statistical tools, secure sync, and threat assessment.">
+    <meta name="author" content="Ali Elaseyali">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@400;600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- Custom Styling -->
+    <link rel="stylesheet" href="index.css">
+</head>
+
+<body>
+
+    <!-- Top Announcement Bar -->
+    <div class="system-sync-strip" id="system-sync-strip">
+        <div class="sync-indicator">
+            <span class="pulse-dot"></span>
+            <span id="sync-status-text">SECURE LIVE SYNC: ACTIVE</span>
+        </div>
+        <div class="sync-info">
+            <span>SERVER ENVIRONMENT: <strong>PRODUCTION-READY SANDBOX</strong></span>
+            <span>|</span>
+            <span>ROLE: <strong id="user-role-badge">GUEST ACCESS</strong></span>
+        </div>
+    </div>
+
+    <div class="app-container">
+
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" id="app-sidebar">
+            <div class="sidebar-header">
+                <div class="logo-area">
+                    <div class="logo-icon">RDX</div>
+                    <div>
+                        <h1 class="logo-text">RDX-0</h1>
+                        <span class="logo-subtext">INTELLIGENCE SYSTEM</span>
+                    </div>
+                </div>
+                <button class="close-sidebar-btn" id="close-sidebar-btn" aria-label="Close Navigation">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 6L6 18M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <nav class="sidebar-nav">
+                <ul>
+                    <li>
+                        <a href="#dashboard" class="nav-link active" id="nav-dashboard">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="3" width="7" height="9"></rect>
+                                <rect x="14" y="3" width="7" height="5"></rect>
+                                <rect x="14" y="12" width="7" height="9"></rect>
+                                <rect x="3" y="16" width="7" height="5"></rect>
+                            </svg>
+                            <span>System Dashboard</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#descriptive-stats" class="nav-link" id="nav-descriptive-stats">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="18" y1="20" x2="18" y2="10"></line>
+                                <line x1="12" y1="20" x2="12" y2="4"></line>
+                                <line x1="6" y1="20" x2="6" y2="14"></line>
+                            </svg>
+                            <span>Descriptive Stats</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#ttest-lab" class="nav-link" id="nav-ttest-lab">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path
+                                    d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z">
+                                </path>
+                            </svg>
+                            <span>T-Test Hypothesis Lab</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#cloud-tickets" class="nav-link" id="nav-cloud-tickets">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                            </svg>
+                            <span>Cloud Tickets Queue</span>
+                            <span class="ticket-badge-pill" id="incoming-ticket-badge-count">1</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#security-dashboard" class="nav-link" id="nav-security-dashboard">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                            </svg>
+                            <span>Active Security Node</span>
+                        </a>
+                    </li>
+                    <li class="nav-divider">Sovereign Controls</li>
+                    <li>
+                        <a href="#admin-console" class="nav-link admin-locked" id="nav-admin-console">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                            </svg>
+                            <span>Sovereign Admin Panel</span>
+                            <span class="lock-indicator-dot locked" id="admin-status-lock-dot"></span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <!-- Developer Quick Profile In Sidebar -->
+            <div class="sidebar-footer">
+                <div class="dev-profile-minimal">
+                    <div class="dev-avatar">AE</div>
+                    <div class="dev-info-mini">
+                        <div class="dev-name-row">
+                            <span class="dev-name-txt">Ali Elaseyali</span>
+                            <span class="verified-badge-mini" title="Verified Sovereign Architect"
+                                id="sidebar-verified-badge">✅</span>
+                        </div>
+                        <span class="dev-role-txt">Lead Architect</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Shell -->
+        <main class="main-content">
+
+            <!-- Top Sticky Header -->
+            <header class="app-header">
+                <button class="hamburger-menu-btn" id="hamburger-menu-btn" aria-label="Toggle Navigation">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
+                <div class="header-title-area">
+                    <h2 id="current-view-title" class="current-view-title">System Dashboard</h2>
+                    <p id="current-view-subtitle" class="current-view-subtitle">Core operational overview and
+                        computational state metrics.</p>
+                </div>
+                <div class="header-actions">
+                    <button class="header-btn" id="shortcut-helper-btn" title="View Keyboard Shortcuts">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="4" width="18" height="16" rx="2" ry="2"></rect>
+                            <line x1="7" y1="8" x2="7" y2="8"></line>
+                            <line x1="12" y1="8" x2="12" y2="8"></line>
+                            <line x1="17" y1="8" x2="17" y2="8"></line>
+                            <line x1="7" y1="12" x2="7" y2="12"></line>
+                            <line x1="12" y1="12" x2="12" y2="12"></line>
+                            <line x1="17" y1="12" x2="17" y2="12"></line>
+                            <line x1="7" y1="16" x2="7" y2="16"></line>
+                            <line x1="12" y1="16" x2="12" y2="16"></line>
+                            <line x1="17" y1="16" x2="17" y2="16"></line>
+                        </svg>
+                        <span>Shortcuts</span>
+                    </button>
+                    <button class="header-btn secure-lock-btn" id="header-auth-btn" title="Authenticate Admin Mode">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                        </svg>
+                        <span id="header-auth-btn-txt">Authenticate</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- View Containers -->
+            <div class="view-viewport">
+
+                <!-- ==================== VIEW 1: DASHBOARD ==================== -->
+                <section id="view-dashboard" class="app-view active">
+                    <!-- Overview Cards Grid -->
+                    <div class="metrics-grid">
+                        <div class="metric-card glass-panel accent-glow">
+                            <div class="metric-card-header">
+                                <span class="metric-title">System Status</span>
+                                <span class="metric-icon green-glow"></span>
+                            </div>
+                            <div class="metric-value" id="dashboard-status-val">Fully Optimal</div>
+                            <p class="metric-desc">Integrity checks: 100% verified</p>
+                        </div>
+                        <div class="metric-card glass-panel highlight-glow">
+                            <div class="metric-card-header">
+                                <span class="metric-title">Active Database Sync</span>
+                                <span class="metric-icon blue-glow"></span>
+                            </div>
+                            <div class="metric-value" id="dashboard-sync-val">Offline Cache</div>
+                            <p class="metric-desc">Cloud fallback ready to sync</p>
+                        </div>
+                        <div class="metric-card glass-panel gold-glow">
+                            <div class="metric-card-header">
+                                <span class="metric-title">Cloud Ticket Queue</span>
+                                <span class="metric-badge" id="dash-ticket-count-badge">1 Ticket</span>
+                            </div>
+                            <div class="metric-value" id="dashboard-tickets-val">1 Pending</div>
+                            <p class="metric-desc">Requires admin clearance</p>
+                        </div>
+                        <div class="metric-card glass-panel security-glow">
+                            <div class="metric-card-header">
+                                <span class="metric-title">Threat Level</span>
+                                <span class="metric-badge green">0.00%</span>
+                            </div>
+                            <div class="metric-value">SECURE</div>
+                            <p class="metric-desc">Intrusion attempts: 0 logged</p>
+                        </div>
+                    </div>
+
+                    <!-- Mid Section: Profile & Quick Access -->
+                    <div class="dashboard-layout-split">
+
+                        <!-- Architect Details Card -->
+                        <div class="glass-panel dev-details-panel">
+                            <div class="panel-accent-header">
+                                <h3>Sovereign Authority Profile</h3>
+                                <span class="authorized-stamp">SECURE CREDENTIALS</span>
+                            </div>
+                            <div class="dev-large-profile">
+                                <div class="dev-large-avatar">Ali</div>
+                                <div class="dev-large-meta">
+                                    <div class="dev-large-title-row">
+                                        <h4 class="dev-large-name">Ali Elaseyali</h4>
+                                        <span class="verified-badge-large" id="main-verified-badge">✅ VERIFIED
+                                            ARCHITECT</span>
+                                    </div>
+                                    <p class="dev-bio">Senior Bio-Statistician & Lead Software Architect at RDX-0
+                                        Platform.</p>
+
+                                    <div class="dev-contact-grid">
+                                        <div class="contact-item">
+                                            <span class="contact-label">Secure WhatsApp Line</span>
+                                            <a href="https://wa.me/201032715994" class="contact-value" target="_blank"
+                                                rel="noopener">01032715994</a>
+                                        </div>
+                                        <div class="contact-item">
+                                            <span class="contact-label">Central Ticket Hub Email</span>
+                                            <a href="mailto:alielaseyali@gmail.com"
+                                                class="contact-value">alielaseyali@gmail.com</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Operational System Parameters -->
+                        <div class="glass-panel sys-details-panel">
+                            <div class="panel-accent-header">
+                                <h3>Computational Environment</h3>
+                            </div>
+                            <div class="sys-info-table-wrapper">
+                                <table class="sys-info-table">
+                                    <tbody>
+                                        <tr>
+                                            <td>Application Name</td>
+                                            <td class="font-mono">RDX-0 Intelligence System</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Core Environment Version</td>
+                                            <td class="font-mono">v1.0.0</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Build Architecture</td>
+                                            <td class="font-mono">Advanced Hybrid Desktop Ecosystem</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Release Protocol Date</td>
+                                            <td class="font-mono">2026-05-30</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Sandbox Execution Mode</td>
+                                            <td class="font-mono">Production-Ready Sandbox (Offline-First)</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Feature Cards for Fast Navigation -->
+                    <div class="quick-nav-header">
+                        <h3>Quick Launch Matrix</h3>
+                    </div>
+                    <div class="quick-nav-grid">
+                        <a href="#descriptive-stats" class="quick-nav-card glass-panel">
+                            <div class="qn-icon">📊</div>
+                            <h4>Descriptive Stats</h4>
+                            <p>Compute Mean, SD, Standard Error, and CV% using advanced data mapping sheets.</p>
+                        </a>
+                        <a href="#ttest-lab" class="quick-nav-card glass-panel">
+                            <div class="qn-icon">🧪</div>
+                            <h4>T-Test Hypothesis Lab</h4>
+                            <p>Perform One-sample, Independent, and Paired T-Tests with beautiful visual result sheets.
+                            </p>
+                        </a>
+                        <a href="#cloud-tickets" class="quick-nav-card glass-panel">
+                            <div class="qn-icon">📩</div>
+                            <h4>Tickets Queue</h4>
+                            <p>Moderate user complaints, assign computational resolutions, and manage feedback tickets.
+                            </p>
+                        </a>
+                        <a href="#security-dashboard" class="quick-nav-card glass-panel">
+                            <div class="qn-icon">🛡️</div>
+                            <h4>Security Node</h4>
+                            <p>Track active IPs, manage firewall blocks, and inspect system log streams.</p>
+                        </a>
+                    </div>
+                </section>
+
+                <!-- ==================== VIEW 2: DESCRIPTIVE STATS ==================== -->
+                <section id="view-descriptive-stats" class="app-view">
+                    <div class="stats-lab-container">
+                        <div class="glass-panel stats-input-panel">
+                            <div class="panel-accent-header">
+                                <h3>Descriptive Data Sheet</h3>
+                                <div class="table-actions-row">
+                                    <button class="btn btn-sm btn-outline" id="desc-import-demo-btn">Load Demo
+                                        Data</button>
+                                    <button class="btn btn-sm btn-outline" id="desc-clear-btn">Clear Sheet</button>
+                                </div>
+                            </div>
+                            <p class="panel-helper-text">Enter numeric values below. You can add new entries, modify
+                                inline, or paste a comma-separated list of numbers.</p>
+
+                            <!-- Direct List Input -->
+                            <div class="quick-paste-box">
+                                <label for="desc-quick-paste-input">Comma-Separated Fast Input</label>
+                                <div class="paste-input-row">
+                                    <input type="text" id="desc-quick-paste-input"
+                                        placeholder="e.g., 23.4, 25.1, 22.8, 26.5, 24.0" class="input-field">
+                                    <button class="btn" id="desc-quick-paste-btn">Inject</button>
+                                </div>
+                            </div>
+
+                            <!-- Data Entry Table -->
+                            <div class="data-table-container">
+                                <table class="data-entry-table" id="desc-data-table">
+                                    <thead>
+                                        <tr>
+                                            <th style="width: 80px;">Index</th>
+                                            <th>Value (x)</th>
+                                            <th style="width: 100px;">Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="desc-table-body">
+                                        <!-- Dynamic Rows -->
+                                    </tbody>
+                                </table>
+                            </div>
+                            <button class="btn btn-full btn-secondary" style="margin-top: 15px;" id="desc-add-row-btn">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                </svg>
+                                <span>Add Data Row</span>
+                            </button>
+                        </div>
+
+                        <!-- Computation & Formula Sidebar -->
+                        <div class="glass-panel stats-results-panel">
+                            <div class="panel-accent-header">
+                                <h3>Computational Output</h3>
+                                <span class="badge badge-success" id="desc-count-badge">n = 0</span>
+                            </div>
+
+                            <!-- Empty State -->
+                            <div class="stats-empty-state" id="desc-empty-state">
+                                <div class="empty-icon font-outfit">📊</div>
+                                <h4>Awaiting Numeric Inject</h4>
+                                <p>Input data points in the left panel to trigger the real-time biostatistics engine
+                                    calculations.</p>
+                            </div>
+
+                            <!-- Computed Cards Grid -->
+                            <div class="computed-cards-grid hidden" id="desc-results-grid">
+
+                                <div class="comp-card">
+                                    <span class="comp-label">Arithmetic Mean (X̄)</span>
+                                    <div class="comp-val font-outfit" id="comp-mean">0.00</div>
+                                    <div class="comp-formula font-mono">X̄ = Σx / n</div>
+                                </div>
+
+                                <div class="comp-card">
+                                    <span class="comp-label">Median (M̃)</span>
+                                    <div class="comp-val font-outfit" id="comp-median">0.00</div>
+                                    <div class="comp-formula font-mono">Middle value of sorted set</div>
+                                </div>
+
+                                <div class="comp-card">
+                                    <span class="comp-label">Standard Deviation (S)</span>
+                                    <div class="comp-val font-outfit" id="comp-sd">0.00</div>
+                                    <div class="comp-formula font-mono">S = √Σ(x - X̄)² / (n - 1)</div>
+                                </div>
+
+                                <div class="comp-card">
+                                    <span class="comp-label">Standard Error (SE)</span>
+                                    <div class="comp-val font-outfit" id="comp-se">0.00</div>
+                                    <div class="comp-formula font-mono">SE = S / √n</div>
+                                </div>
+
+                                <div class="comp-card full-width">
+                                    <span class="comp-label">Coefficient of Variation (CV%)</span>
+                                    <div class="comp-val font-outfit text-highlight" id="comp-cv">0.00%</div>
+                                    <div class="comp-formula font-mono">CV% = (S / X̄) * 100</div>
+                                </div>
+
+                            </div>
+
+                            <!-- Detailed Analytical Calculations Breakdown -->
+                            <div class="detailed-calculations-box hidden" id="desc-breakdown-box">
+                                <h4>Statistical Step-by-Step Breakdown</h4>
+                                <div class="step-list font-mono" id="desc-breakdown-steps">
+                                    <!-- Generated breakdown -->
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================== VIEW 3: T-TEST LAB ==================== -->
+                <section id="view-ttest-lab" class="app-view">
+                    <div class="ttest-grid-layout">
+
+                        <!-- Parameter Selection Panel -->
+                        <div class="glass-panel ttest-params-panel">
+                            <div class="panel-accent-header">
+                                <h3>Hypothesis Lab Configuration</h3>
+                            </div>
+
+                            <!-- T-Test Mode Selector -->
+                            <div class="form-group">
+                                <label>Analytical Test Mode</label>
+                                <div class="radio-toggle-group">
+                                    <label class="radio-toggle-label active" id="mode-label-one-sample">
+                                        <input type="radio" name="ttest-mode" value="one-sample" checked
+                                            class="hidden-radio">
+                                        <span>One-Sample</span>
+                                    </label>
+                                    <label class="radio-toggle-label" id="mode-label-independent">
+                                        <input type="radio" name="ttest-mode" value="independent" class="hidden-radio">
+                                        <span>Independent</span>
+                                    </label>
+                                    <label class="radio-toggle-label" id="mode-label-paired">
+                                        <input type="radio" name="ttest-mode" value="paired" class="hidden-radio">
+                                        <span>Paired</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Hypothesis Information Banner -->
+                            <div class="hypothesis-banner font-mono" id="hypothesis-banner-text">
+                                H₀: μ = Population Mean <br>
+                                H₁: μ ≠ Population Mean
+                            </div>
+
+                            <!-- Significance Alpha Selection -->
+                            <div class="form-group">
+                                <label for="ttest-alpha-select">Significance Level (Alpha α)</label>
+                                <select id="ttest-alpha-select" class="select-field">
+                                    <option value="0.01">α = 0.01 (99% Confidence)</option>
+                                    <option value="0.05" selected>α = 0.05 (95% Confidence)</option>
+                                    <option value="0.10">α = 0.10 (90% Confidence)</option>
+                                </select>
+                            </div>
+
+                            <!-- Dynamic Data Entry Modules -->
+                            <div class="dynamic-ttest-inputs">
+
+                                <!-- MODULE A: One-Sample Inputs -->
+                                <div id="ttest-input-one-sample" class="ttest-input-module active">
+                                    <div class="form-group">
+                                        <label for="ttest-null-mean">Hypothesized Population Mean (μ₀)</label>
+                                        <input type="number" id="ttest-null-mean" value="20" step="any"
+                                            class="input-field">
+                                    </div>
+                                    <div class="stats-data-split-input">
+                                        <div class="form-group">
+                                            <label for="ttest-one-values">Sample Values (comma-separated)</label>
+                                            <textarea id="ttest-one-values" rows="4" class="textarea-field"
+                                                placeholder="e.g., 22.4, 20.1, 18.5, 23.0, 21.2, 19.8, 24.1"></textarea>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- MODULE B: Independent Samples Inputs -->
+                                <div id="ttest-input-independent" class="ttest-input-module">
+                                    <div class="ttest-dual-data-inputs">
+                                        <div class="form-group">
+                                            <label for="ttest-ind-1-values">Sample Group A Values</label>
+                                            <textarea id="ttest-ind-1-values" rows="4" class="textarea-field"
+                                                placeholder="e.g., 34.5, 36.1, 31.8, 35.0, 33.2"></textarea>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="ttest-ind-2-values">Sample Group B Values</label>
+                                            <textarea id="ttest-ind-2-values" rows="4" class="textarea-field"
+                                                placeholder="e.g., 29.1, 31.0, 30.5, 28.4, 32.0"></textarea>
+                                        </div>
+                                    </div>
+                                    <div class="form-group checkbox-row">
+                                        <input type="checkbox" id="ttest-equal-variance" checked>
+                                        <label for="ttest-equal-variance">Assume Homoscedasticity (Equal
+                                            Variances)</label>
+                                    </div>
+                                </div>
+
+                                <!-- MODULE C: Paired Samples Inputs -->
+                                <div id="ttest-input-paired" class="ttest-input-module">
+                                    <div class="ttest-dual-data-inputs">
+                                        <div class="form-group">
+                                            <label for="ttest-pair-1-values">Pre-Treatment / Condition A</label>
+                                            <textarea id="ttest-pair-1-values" rows="4" class="textarea-field"
+                                                placeholder="e.g., 10.2, 11.5, 9.8, 12.1, 10.5"></textarea>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="ttest-pair-2-values">Post-Treatment / Condition B</label>
+                                            <textarea id="ttest-pair-2-values" rows="4" class="textarea-field"
+                                                placeholder="e.g., 12.4, 13.1, 11.2, 14.0, 12.8"></textarea>
+                                        </div>
+                                    </div>
+                                    <div class="alert alert-info font-mono text-small">
+                                        Note: Pre and Post lists must contain the exact same number of paired
+                                        observations.
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <button class="btn btn-full btn-accent" id="ttest-calculate-btn" style="margin-top: 20px;">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                                    <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                                </svg>
+                                <span>Trigger Hypothesis Engine</span>
+                            </button>
+
+                        </div>
+
+                        <!-- Scientific Lab Results Output -->
+                        <div class="glass-panel ttest-results-panel">
+                            <div class="panel-accent-header">
+                                <h3>Lab Analytical Output</h3>
+                                <span class="badge badge-warning" id="ttest-result-badge">Uncalculated</span>
+                            </div>
+
+                            <!-- Uncalculated Empty View -->
+                            <div class="stats-empty-state" id="ttest-empty-state">
+                                <div class="empty-icon font-outfit">🧪</div>
+                                <h4>Hypothesis Calculations Pending</h4>
+                                <p>Input variables and values in the configuration matrix, then fire the calculation
+                                    engine to output statistics, degree of freedoms, and verified decisions.</p>
+                            </div>
+
+                            <!-- Calculations Content -->
+                            <div id="ttest-output-content" class="hidden">
+
+                                <!-- Decision Alert Box -->
+                                <div class="decision-alert-box" id="ttest-decision-box">
+                                    <div class="decision-header">
+                                        <span class="decision-badge" id="ttest-decision-badge">REJECT NULL
+                                            HYPOTHESIS</span>
+                                        <span class="decision-p-val" id="ttest-decision-p-label">p = 0.0034</span>
+                                    </div>
+                                    <p class="decision-explanation" id="ttest-decision-explanation">
+                                        The observed difference is highly statistically significant. There is sufficient
+                                        evidence to reject H₀ at the chosen significance level (α = 0.05).
+                                    </p>
+                                </div>
+
+                                <!-- Statistics Metrics Grid -->
+                                <div class="stats-metrics-subgrid">
+                                    <div class="metric-mini-card">
+                                        <span class="mini-label">Calculated t-Stat</span>
+                                        <span class="mini-val font-mono" id="ttest-stat-val">0.000</span>
+                                    </div>
+                                    <div class="metric-mini-card">
+                                        <span class="mini-label">Degrees of Freedom (df)</span>
+                                        <span class="mini-val font-mono" id="ttest-df-val">0</span>
+                                    </div>
+                                    <div class="metric-mini-card">
+                                        <span class="mini-label">Critical t-Value</span>
+                                        <span class="mini-val font-mono" id="ttest-crit-val">0.000</span>
+                                    </div>
+                                    <div class="metric-mini-card">
+                                        <span class="mini-label">P-Value (Two-Tailed)</span>
+                                        <span class="mini-val font-mono" id="ttest-p-val">0.0000</span>
+                                    </div>
+                                </div>
+
+                                <!-- Group Comparisons Statistics Tables -->
+                                <div class="group-comparison-section" id="ttest-group-comparison">
+                                    <h4>Group Metrics Comparison</h4>
+                                    <div class="group-stats-table-wrapper">
+                                        <table class="group-stats-table">
+                                            <thead>
+                                                <tr>
+                                                    <th>Sample Group</th>
+                                                    <th class="text-right">Observations (n)</th>
+                                                    <th class="text-right">Mean (X̄)</th>
+                                                    <th class="text-right">Variance (S²)</th>
+                                                    <th class="text-right">Std Error (SE)</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="ttest-group-table-body">
+                                                <!-- Dynamic group metrics rows -->
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+
+                                <!-- Detailed step breakdown formulas -->
+                                <div class="detailed-calculations-box" style="margin-top: 20px;">
+                                    <h4>Mathematical Step Breakdown</h4>
+                                    <div class="step-list font-mono" id="ttest-breakdown-steps">
+                                        <!-- Dynamic breakdown lines -->
+                                    </div>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+                </section>
+
+                <!-- ==================== VIEW 4: CLOUD TICKETS ==================== -->
+                <section id="view-cloud-tickets" class="app-view">
+                    <div class="tickets-layout-split">
+
+                        <!-- Sidebar Panel: Incoming Queue Info -->
+                        <div class="glass-panel tickets-sidebar">
+                            <div class="panel-accent-header">
+                                <h3>Operational Queue Matrix</h3>
+                            </div>
+                            <div class="queue-meta-list">
+                                <div class="q-meta-item">
+                                    <span class="q-meta-label">Total Cloud Tickets</span>
+                                    <span class="q-meta-val" id="ticket-total-count">1</span>
+                                </div>
+                                <div class="q-meta-item">
+                                    <span class="q-meta-label">Pending Verification</span>
+                                    <span class="q-meta-val text-warning" id="ticket-pending-count">1</span>
+                                </div>
+                                <div class="q-meta-item">
+                                    <span class="q-meta-label">Verified & Synced</span>
+                                    <span class="q-meta-val text-success" id="ticket-verified-count">0</span>
+                                </div>
+                            </div>
+
+                            <!-- Admin Verification Banner -->
+                            <div class="admin-verification-block" id="ticket-admin-verification-block">
+                                <h4 class="text-admin-gold font-outfit"
+                                    style="display:flex; align-items:center; gap:8px;">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2">
+                                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                    </svg>
+                                    <span>Sovereign Moderator Panel</span>
+                                </h4>
+                                <p class="text-small"
+                                    style="margin: 8px 0 12px; color: var(--text-main); opacity: 0.8;">
+                                    Administrative credentials must be active to process queue lifecycle approvals.
+                                    Toggle verification status below or input sovereign keys.
+                                </p>
+                                <div class="admin-auth-status-status" id="ticket-sidebar-auth-status">
+                                    🛡️ Sovereign State: <strong>LOCKED (GUEST)</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Main Panel: The Cloud Tickets Queue -->
+                        <div class="glass-panel tickets-queue-panel">
+                            <div class="panel-accent-header">
+                                <h3>Real-Time Cloud Queue</h3>
+                                <button class="btn btn-sm btn-outline" id="ticket-add-sim-btn">Simulate Arabic
+                                    Complaint</button>
+                            </div>
+
+                            <div class="tickets-container" id="tickets-list-container">
+                                <!-- Ticket elements generated dynamically -->
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+                <!-- ==================== VIEW 5: SECURITY DASHBOARD ==================== -->
+                <section id="view-security-dashboard" class="app-view">
+
+                    <!-- Core Security Panel Grid -->
+                    <div class="security-metrics-subgrid" style="margin-bottom: 25px;">
+                        <div class="glass-panel sec-met-card">
+                            <div class="sec-card-header">
+                                <span>Active Network Nodes</span>
+                                <span class="pulse-dot green-glow"></span>
+                            </div>
+                            <div class="sec-card-val font-outfit" id="sec-active-nodes-val">1 Online</div>
+                            <p class="sec-card-desc">Sovereign sync operational</p>
+                        </div>
+
+                        <div class="glass-panel sec-met-card">
+                            <div class="sec-card-header">
+                                <span>Intrusion Firewall Status</span>
+                                <span class="badge badge-success">SHIELD ACTIVE</span>
+                            </div>
+                            <div class="sec-card-val font-outfit text-success" id="sec-firewall-action-val">LOG & BAN
+                            </div>
+                            <p class="sec-card-desc">Automatic IP throttling is ON</p>
+                        </div>
+
+                        <div class="glass-panel sec-met-card">
+                            <div class="sec-card-header">
+                                <span>Banned Nodes Queue</span>
+                                <span class="badge badge-danger" id="sec-banned-count-badge">0 Banned</span>
+                            </div>
+                            <div class="sec-card-val font-outfit" id="sec-banned-nodes-val">0 Nodes</div>
+                            <p class="sec-card-desc">Banned by moderator trigger</p>
+                        </div>
+                    </div>
+
+                    <div class="security-layout-split">
+
+                        <!-- Nodes Management Table -->
+                        <div class="glass-panel security-nodes-panel">
+                            <div class="panel-accent-header">
+                                <h3>Connected Authorized Devices</h3>
+                            </div>
+                            <div class="security-table-wrapper">
+                                <table class="security-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Device ID</th>
+                                            <th>IP Node Address</th>
+                                            <th>Operational Host OS</th>
+                                            <th>Sync Status</th>
+                                            <th>Ban Matrix</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="security-nodes-table-body">
+                                        <!-- Dynamic active users rows -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Firewall intrusion logs -->
+                        <div class="glass-panel security-logs-panel">
+                            <div class="panel-accent-header">
+                                <h3>Sovereign Intrusion & Activity Stream</h3>
+                                <button class="btn btn-sm btn-outline" id="sec-clear-logs-btn">Clear Timeline</button>
+                            </div>
+                            <div class="logs-stream-container" id="security-logs-stream">
+                                <!-- Log entries added dynamically -->
+                            </div>
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- ==================== VIEW 6: ADMIN CONSOLE ==================== -->
+                <section id="view-admin-console" class="app-view">
+
+                    <!-- Authenticated View Container -->
+                    <div id="admin-authenticated-container" class="hidden">
+                        <div class="admin-dash-header-card glass-panel gold-glow">
+                            <div class="admin-badge-gold">👑 SOVEREIGN AUTHORIZED STATE ACTIVE</div>
+                            <h2 class="admin-dash-title font-outfit">State Controller Admin Panel</h2>
+                            <p class="admin-dash-subtitle">Welcome back, <strong>Ali Elaseyali</strong>. All system
+                                overrides and computational matrices are now unfettered.</p>
+
+                            <div class="admin-actions-bar">
+                                <div class="admin-param-toggle">
+                                    <span class="toggle-lbl">Automatic Online Server Sync</span>
+                                    <label class="switch">
+                                        <input type="checkbox" id="admin-sync-toggle" checked>
+                                        <span class="slider round"></span>
+                                    </label>
+                                </div>
+                                <div class="admin-param-toggle">
+                                    <span class="toggle-lbl">Offline Standalone Storage (Sandbox)</span>
+                                    <label class="switch">
+                                        <input type="checkbox" id="admin-offline-toggle">
+                                        <span class="slider round"></span>
+                                    </label>
+                                </div>
+                                <div class="admin-param-toggle">
+                                    <span class="toggle-lbl">Firewall Intrusions Autoban</span>
+                                    <label class="switch">
+                                        <input type="checkbox" id="admin-autoban-toggle" checked>
+                                        <span class="slider round"></span>
+                                    </label>
+                                </div>
+                                <button class="btn btn-danger" id="admin-logout-btn">Revoke Credentials</button>
+                            </div>
+                        </div>
+
+                        <div class="admin-split-layout" style="margin-top: 25px;">
+                            <!-- Admin Fast Ticket Resolver -->
+                            <div class="glass-panel">
+                                <div class="panel-accent-header">
+                                    <h3>Sovereign Queue Ticket Processor</h3>
+                                </div>
+                                <p class="text-small" style="margin-bottom:15px; color:var(--text-main); opacity:0.8;">
+                                    Forcefully update, verify, escalate, or reject pending tickets directly.
+                                </p>
+                                <div class="admin-quick-resolve-box" id="admin-ticket-resolver-box">
+                                    <!-- Dynamic administrative list -->
+                                </div>
+                            </div>
+
+                            <!-- Sandbox Control Override panel -->
+                            <div class="glass-panel">
+                                <div class="panel-accent-header">
+                                    <h3>Intrusion Firewall Controller</h3>
+                                </div>
+                                <p class="text-small" style="margin-bottom:15px; color:var(--text-main); opacity:0.8;">
+                                    Inject simulated hacking patterns to test system firewall autoban systems.
+                                </p>
+                                <div class="admin-simulation-suite">
+                                    <button class="btn btn-outline btn-full btn-danger" id="admin-inject-intrusion-btn"
+                                        style="margin-bottom:10px;">
+                                        Inject Malicious SQL/XSS Attempt
+                                    </button>
+                                    <button class="btn btn-outline btn-full" id="admin-inject-clean-connection-btn">
+                                        Simulate Clean User Sync Attempt
+                                    </button>
+
+                                    <div class="system-key-info-box font-mono text-small" style="margin-top: 20px;">
+                                        <strong>SOVEREIGN KEY METRICS:</strong><br>
+                                        - Whitelisted Email: alielaseyali@gmail.com<br>
+                                        - Access Hotkey Trigger: SHIFT+R+D+X<br>
+                                        - Keyboard Trigger: RDXADMIN
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Locked View Container (Prompt for Auth) -->
+                    <div id="admin-locked-container" class="admin-auth-prompt-box glass-panel">
+                        <div class="lock-shield-icon font-outfit">🔒</div>
+                        <h3 class="font-outfit">Sovereign Admin Panel Access Restricted</h3>
+                        <p>This panel requires the sovereign master access credential or physical device signature
+                            authorization. Please authenticate below.</p>
+
+                        <div class="auth-input-container">
+                            <input type="password" id="admin-auth-pass-input" class="input-field"
+                                placeholder="Enter Master Authorization Key (RDXADMIN...)"
+                                style="text-align: center; font-family: 'JetBrains Mono'; max-width: 400px; margin: 20px auto;">
+                            <button class="btn btn-accent btn-lg" id="admin-auth-submit-btn">Verify Credentials</button>
+                        </div>
+
+                        <div class="auth-hint-subtle font-mono text-small" style="margin-top: 25px; opacity: 0.6;">
+                            💡 Secure Protocol: Press <strong>Shift + R + D + X</strong> at any time to quick-unlock, or
+                            type <strong>RDXADMIN</strong> continuously.
+                        </div>
+                    </div>
+
+                </section>
+
+            </div>
+        </main>
+
+    </div>
+
+    <!-- Modal Keyboard Shortcuts List Overlay -->
+    <div class="modal-overlay" id="shortcuts-modal">
+        <div class="modal-card glass-panel">
+            <div class="modal-header">
+                <h3 class="font-outfit">RDX-0 Secure Keyboard Commands</h3>
+                <button class="modal-close-btn" id="close-shortcuts-modal-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 6L6 18M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="shortcut-list-wrapper font-mono">
+                    <div class="shortcut-item">
+                        <kbd>Shift</kbd> + <kbd>R</kbd> + <kbd>D</kbd> + <kbd>X</kbd>
+                        <span>Instantly open Sovereign Admin Interface</span>
+                    </div>
+                    <div class="shortcut-item">
+                        <kbd>RDXADMIN</kbd> (Type anywhere)
+                        <span>Auto-unlock administrative authority session</span>
+                    </div>
+                    <div class="shortcut-item">
+                        <kbd>Esc</kbd>
+                        <span>Close all active overlays and dialog modals</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Alert/Toast Portal -->
+    <div class="toast-portal" id="toast-portal"></div>
+
+    <!-- JavaScript Application Entry Modules -->
+    <script src="js/ui.js"></script>
+    <script src="js/stats.js"></script>
+    <script src="js/tickets.js"></script>
+    <script src="js/security.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/app.js"></script>
+
+</body>
+
+</html>
